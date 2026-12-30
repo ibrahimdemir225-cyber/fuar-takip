@@ -169,19 +169,15 @@ body{background:radial-gradient(900px 600px at 85% -10%,#1557b855,transparent 70
 
 [hidden]{display:none!important}
 #giris{position:relative;z-index:1}
-#sahne{position:fixed;inset:0;overflow:hidden;pointer-events:none;--kisi:#b9c8f2;--duvar:#1a2a5c;--zemin:#16244f}#giris[hidden]+#sahne{display:none}
-:root[data-look=light] #sahne{--kisi:#4d5f95;--duvar:#e3eafa;--zemin:#d5dff4}
-#sahne svg{position:absolute;left:0;bottom:0;width:100%;height:max(300px,46vh)}#sahne .sus{top:0;bottom:auto;height:130px}
+#sahne{position:fixed;inset:0;overflow:hidden;pointer-events:none;--duvar:#1a2a5c;--zemin:#16244f}#giris[hidden]+#sahne{display:none}
+:root[data-look=light] #sahne{--duvar:#e3eafa;--zemin:#d5dff4}
+#sahne svg{position:absolute;left:0;bottom:0;width:100%;height:max(300px,46vh)}
 #sahne .isik{position:absolute;top:-60px;width:260px;height:88vh;transform-origin:50% 0;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(var(--r),transparent 85%);opacity:.2}
-#sahne .yur{transform:translateX(var(--x))}#sahne .bcak,#sahne .bay{transform-box:fill-box;transform-origin:50% 0}
 @media(max-height:520px){#sahne{opacity:.35}}
 @media(prefers-reduced-motion:no-preference){
 #sahne .isik{animation:tara 9s ease-in-out infinite alternate}#sahne .isik:nth-of-type(2){animation-duration:12s;animation-delay:-5s}#sahne .isik:nth-of-type(3){animation-duration:10s;animation-delay:-8s}
-#sahne .stant{animation:kur .8s both cubic-bezier(.2,.9,.3,1.15)}#sahne .tab{animation:suz 3.6s ease-in-out infinite alternate}#sahne .lamba{animation:yan 5s ease-in-out infinite}
-#sahne .yur{animation:yuru var(--s) linear infinite}#sahne .zip{animation:zip .42s ease-in-out infinite alternate}#sahne .bcak{animation:adim .42s ease-in-out infinite alternate}#sahne .bcak+.bcak{animation-direction:alternate-reverse}
-#sahne .bay{animation:salla 2.6s ease-in-out infinite alternate}}
+#sahne .stant{animation:kur .8s both cubic-bezier(.2,.9,.3,1.15)}#sahne .tab{animation:suz 3.6s ease-in-out infinite alternate}#sahne .lamba{animation:yan 5s ease-in-out infinite}}
 @keyframes tara{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}@keyframes kur{from{transform:translateY(260px)}}@keyframes suz{from{transform:translateY(3px)}to{transform:translateY(-5px)}}@keyframes yan{0%,30%,100%{opacity:.12}12%{opacity:.6}}
-@keyframes yuru{from{transform:translateX(-70px)}to{transform:translateX(1510px)}}@keyframes zip{to{transform:translateY(-2.5px)}}@keyframes adim{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}@keyframes salla{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 #giris{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px}
 #giris form{display:block;width:min(400px,100%);background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 18px 50px #020a2a55}
 #giris .logo{padding:0 0 22px;display:flex}#giris h1{font-size:26px;margin-bottom:18px}#giris input{font-size:22px;letter-spacing:3px;text-transform:uppercase;min-height:54px}#giris .btn{width:100%;min-height:52px}
@@ -350,20 +346,16 @@ const goster=()=>{if(!S)return;const n=on();const se=$('#i_salon').value;$('#i_o
 $('#i_salon').onchange=goster;$('#i_dosya').onchange=async e=>{const f=e.target.files[0],h=$('#pen .hata');S=null;h.textContent='';if(!f)return;$('#i_on').textContent=t('yukl');try{await xl();S=cozum(XLSX.read(await f.arrayBuffer(),{type:'array'}));const b=cle(S.baslik.replace(/20\d\d/,'')),s=SAL.find(x=>cle(x.nom)===b);S.salon=s?s.id:'';$('#i_salon').value=S.salon;goster()}catch(x){$('#i_on').textContent='';h.textContent=t(D[x.message]?x.message:'impH')}}};
 const expP=async()=>{try{await is(xl);const g=x=>typeof x==='string'&&/^[=+@-]/.test(x)&&!/^[+\d\s()\/.-]+$/.test(x)?"'"+x:x,l=suz().map(p=>[p.nom,sAd(p.salon),rAd(p.rep),A()[p.etape],p.priorite,p.kisi,p.tel,p.mail,p.ville,p.pays,p.secteur,p.m2,p.montant,p.devise,p.date,p.action,p.dernier,p.dernierTexte,p.refus].map(g)),w=XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet([dil?['Firma','Fuar','Temsilci','Aşama','Öncelik','Yetkili','Telefon','E-posta','Şehir','Ülke','Sektör','m²','Tutar','Para birimi','Sonraki tarih','Sonraki adım','Son görüşme','Özet','İlgilenmiyor']:['Entreprise','Salon','Commercial','Étape','Priorité','Contact','Téléphone','E-mail','Ville','Pays','Secteur','m²','Montant','Devise','Prochaine date','Prochaine étape','Dernier échange','Résumé','Pas intéressée'],...l]),'Entreprises');XLSX.writeFile(w,`fuar-takip-${iso(gun(0))}.xlsx`)}catch{bildir(t('AG'))}};
-/* ---- giriş sayfasındaki fuar alanı: stantlar, ziyaretçiler, ışıklar ---- */
+/* ---- giriş sayfasındaki fuar alanı: stantlar ve ışıklar ---- */
 {const stant=([x,w,h,r,ikon],i)=>{const n=Math.round(w/24),d=w/n,y=372-h;return`<g transform="translate(${x} 0)"><g class="stant" style="animation-delay:${i*.11}s"><rect x="6" y="${y+20}" width="${w-12}" height="${h-20}" fill="var(--duvar)"/><circle class="lamba" style="animation-delay:${i*.9}s" cx="${w/2}" cy="${y+h*.27+24}" r="46" fill="${r}" opacity=".18"/><g class="tab" style="animation-delay:-${i*.8}s"><g transform="translate(${w/2-24} ${y+h*.27}) scale(2)" fill="none" stroke="${r}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ikon}</g></g>${Array.from({length:n},(_,k)=>`<path d="M${k*d} ${y}h${d}v26a${d/2} ${d/2} 0 0 1-${d} 0z" fill="${k%2?'#f1f5ff':r}"/>`).join('')}<rect x="18" y="328" width="${w-36}" height="44" rx="4" fill="${r}"/><rect x="10" y="321" width="${w-20}" height="9" rx="4" fill="#f1f5ff"/></g></g>`};
-const kisi=([x,sn,y,b,r,ters,canta],i)=>`<g ${ters?'transform="matrix(-1 0 0 1 1440 0)"':''}><g class="yur" style="--x:${x}px;--s:${sn}s;animation-delay:-${(x+70)/1580*sn}s"><g transform="translate(0 ${y}) scale(${b})"><g class="zip" style="animation-delay:-${i*.13}s"><g stroke="var(--kisi)" stroke-width="7" stroke-linecap="round"><path class="bcak" d="M0-30V-2"/><path class="bcak" d="M0-30V-2"/></g><rect x="-10" y="-66" width="20" height="40" rx="9" fill="${r}"/><circle cy="-78" r="9" fill="var(--kisi)"/>${canta?`<path d="M9-52l8 18" stroke="${r}" stroke-width="5" stroke-linecap="round"/><path d="M12-34h14v15h-14z" fill="#ffbd55"/>`:`<path d="M6-54l9 10 8-5" fill="none" stroke="${r}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="21" y="-57" width="9" height="12" rx="1.5" fill="#f1f5ff"/>`}</g></g></g></g>`;
-const R=['#2fe0d0','#62a3ff','#ffbd55','#ff8f98','#8aea86'],ip=x=>20+70*(1-((x-720)/720)**2);
 document.querySelector('#sahne').innerHTML=`<i class="isik" style="left:4%;--r:#62a3ff"></i><i class="isik" style="left:42%;--r:#2fe0d0"></i><i class="isik" style="left:78%;--r:#ffbd55"></i>
-<svg class="sus" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMin slice"><path d="M0 20Q720 160 1440 20" fill="none" stroke="var(--kisi)" stroke-width="2" opacity=".6"/>${Array.from({length:29},(_,i)=>{const x=24+i*49.7;return`<path class="bay" style="animation-delay:-${i*.23}s" d="M${x-13} ${ip(x)}h26l-13 27z" fill="${R[i%5]}"/>`}).join('')}</svg>
 <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice"><rect y="366" width="1440" height="54" fill="var(--zemin)"/>${[
 [36,216,214,'#62a3ff','<path d="M3 16v-4l2.5-5h11l3 5 1.500 1v3zM3.500 12h16"/><circle cx="7.500" cy="16.500" r="2"/><circle cx="16.500" cy="16.500" r="2"/>'],
 [296,192,172,'#ffbd55','<path d="M3 11l9-8 9 8M5.500 9.500V20h13V9.500M10 20v-6h4v6"/>'],
 [538,168,164,'#2fe0d0','<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1.500-4 5-4 9h4"/>'],
 [734,168,164,'#8aea86','<path d="M13 2L5 13.500h6L10 22l8.500-12H12z"/>'],
 [952,192,172,'#ff8f98','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],
-[1188,216,214,'#2fe0d0','<path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z"/><circle cx="7.500" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>']].map(stant).join('')}${[
-[120,34,394,.9,'#62a3ff',0,1],[560,38,396,.92,'#ff8f98',1,0],[640,34,394,.9,'#8aea86',0,0],[1010,38,396,.92,'#2fe0d0',1,1],[1180,34,394,.9,'#ffbd55',0,1],[200,38,396,.92,'#8aea86',1,1],[380,27,412,1.12,'#ff8f98',0,0],[820,29,413,1.15,'#62a3ff',1,1],[1000,27,412,1.12,'#2fe0d0',0,1]].map(kisi).join('')}</svg>`}
+[1188,216,214,'#2fe0d0','<path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z"/><circle cx="7.500" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>']].map(stant).join('')}</svg>`}
 /* ---- giriş ve yükleme ---- */
 const ek=$('#ekran');let AL=[];
 const girisE=h=>{$('.app').hidden=true;$('#pen').close?.();const g=$('#giris');g.hidden=false;g.innerHTML=`<form id="gf"><div class="logo">${$('.logo').innerHTML}</div><h1>${t('kodB')}</h1><label>${t('kodL')}<input id="kod" name="kod" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"></label><p class="hata red" role="alert">${h?t(h):''}</p><button class="btn pri">${t('gir')}</button></form>`;
